@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Automatic Timetable Generator</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI;
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:white;
+}
+
+.container{
+  width:95%;
+  margin:auto;
+  padding:20px;
+}
+
+.card{
+  background:rgba(255,255,255,0.08);
+  padding:20px;
+  border-radius:15px;
+  margin-bottom:20px;
+  backdrop-filter:blur(8px);
+  box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+h1,h2{text-align:center}
+
+input,select{
+  padding:8px;
+  margin:5px;
+  border-radius:8px;
+  border:none;
+}
+
+button{
+  padding:10px 15px;
+  border:none;
+  border-radius:10px;
+  background:#ff9800;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#ff5722;
+  transform:scale(1.05);
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:white;
+  color:black;
+}
+
+th,td{
+  border:1px solid #ccc;
+  padding:8px;
+  text-align:center;
+}
+
+.logo{
+  width:90px;
+  height:90px;
+  object-fit:contain;
+}
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- LOGIN -->
+<div class="card" id="loginPage">
+<h1>Automatic Timetable Generator</h1>
+<h2>Teacher Login</h2>
+
+<select id="teacher">
+<option value="">Select Teacher</option>
+<option>Dr Sharma</option>
+<option>Prof Gupta</option>
+<option>Mr Verma</option>
+</select>
+
+<button onclick="login()">Login</button>
+</div>
+
+<!-- MAIN -->
+<div id="mainPage" style="display:none">
+
+<div class="card">
+
+<div class="header">
+<div>
+<input type="file" accept="image/*" onchange="loadLogo(event,'logo1')">
+<br>
+<img id="logo1" class="logo">
+</div>
+
+<div style="text-align:center">
+<h1>Automatic Timetable Generator</h1>
+<input placeholder="College Name"><br>
+<input placeholder="University Name"><br>
+<input placeholder="Department Name">
+</div>
+
+<div>
+<input type="file" accept="image/*" onchange="loadLogo(event,'logo2')">
+<br>
+<img id="logo2" class="logo">
+</div>
+</div>
+
+</div>
+
+<div class="card">
+<h2>Course Details</h2>
+
+<select>
+<option>BCA</option>
+<option>BSC</option>
+<option>MCA</option>
+</select>
+
+<select>
+<option>Specialization</option>
+<option>AI</option>
+<option>ML</option>
+<option>DS</option>
+<option>CS&IT</option>
+</select>
+
+<input placeholder="Year">
+<input placeholder="Semester">
+<input placeholder="Session">
+<input placeholder="With Effect From">
+<input placeholder="Class Coordinator">
+</div>
+
+<div class="card">
+<h2>Timetable</h2>
+
+<table>
+<tr>
+<th>Day/Time</th>
+<th contenteditable>9:00-10:00</th>
+<th contenteditable>10:00-11:00</th>
+<th contenteditable>11:00-12:00</th>
+<th contenteditable>12:00-1:00</th>
+<th contenteditable>1:00-2:00</th>
+<th contenteditable>2:00-3:00</th>
+<th contenteditable>3:00-4:00</th>
+</tr>
+
+
+<tr>
+<td>Monday</td>
+<td contenteditable></td><td contenteditable></td><td contenteditable></td>
+<td contenteditable></td><td contenteditable></td><td contenteditable></td>
+<td contenteditable></td>
+</tr>
+
+<tr>
+<td>Tuesday</td>
+<td contenteditable></td><td contenteditable></td><td contenteditable></td>
+<td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td>
+</tr>
+
+<tr>
+<td>Wednesday</td>
+<td contenteditable></td><td contenteditable></td><td contenteditable></td>
+<td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td>
+</tr>
+
+<tr>
+<td>Thursday</td>
+<td contenteditable></td><td contenteditable></td><td contenteditable></td>
+<td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td>
+</tr>
+
+<tr>
+<td>Friday</td>
+<td contenteditable></td><td contenteditable></td><td contenteditable></td>
+<td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td>
+</tr>
+
+<tr>
+<td>Saturday</td>
+<td contenteditable></td><td contenteditable></td><td contenteditable></td>
+<td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td>
+</tr>
+</table>
+</div>
+
+<div class="card">
+<h2>Course Mapping</h2>
+<button onclick="addRow()">Add Row</button>
+
+<table>
+<tr>
+<th>Course Code</th>
+<th>Course Name</th>
+<th>Subject</th>
+<th>Department</th>
+<th>Class</th>
+</tr>
+<tbody id="mappingBody"></tbody>
+</table>
+</div>
+
+<div class="card" style="text-align:center">
+<button onclick="window.print()">Print / Save PDF</button>
+</div>
+
+</div>
+</div>
+
+<script>
+function login(){
+let t=document.getElementById("teacher").value;
+if(t===""){ alert("Select teacher"); return; }
+document.getElementById("loginPage").style.display="none";
+document.getElementById("mainPage").style.display="block";
+}
+
+function loadLogo(event,id){
+document.getElementById(id).src=URL.createObjectURL(event.target.files[0]);
+}
+
+function addRow(){
+let table=document.getElementById("mappingBody");
+let row=table.insertRow();
+
+for(let i=0;i<5;i++){
+let cell=row.insertCell(i);
+let input=document.createElement("input");
+cell.appendChild(input);
+}
+}
+</script>
+
+</body>
+</html>
